@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Retro Racer</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #2a1040; --accent: #ff5a8a; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Retro Racer game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Your car accelerates automatically. Hold the left or right side of the screen, or use the arrow keys, to steer. Avoid traffic and roadside objects, and reach each checkpoint before the timer runs out to get extra time.", "controls": [{"input": "Hold left / right side", "action": "Steer"}, {"input": "Hold bottom centre", "action": "Brake"}, {"input": "← / → or A / D", "action": "Steer with the keyboard"}, {"input": "↓ / S / Space", "action": "Brake"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Steer into the curves early: the road pushes you outwards.", "Driving on the grass slows you down a lot.", "Pass slower cars on the side with the most space.", "Only brake when a crash is unavoidable."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

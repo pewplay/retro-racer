@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Retro Racer",
+  "description": "Race an 80s sports car down an endless highway, beat the clock to each checkpoint and dodge the traffic. Free retro racing game in your browser.",
+  "about": "Retro Racer is a love letter to the arcade racers of the 1980s. You sit behind a red sports convertible on a highway that sweeps over hills and around long bends, with a striped setting sun on the horizon, palm trees along the road and neon signs flashing by.\n\nThe road is drawn with the classic pseudo-3D technique of the arcade era, built from hundreds of segments that curve and climb, while mountains slide past in parallax. Your car accelerates by itself: steer around slower cars and trucks, stay off the grass, and avoid the trees and signs at the roadside, because every bump costs precious speed.\n\nThe clock is always ticking. Reach each checkered checkpoint gate before it hits zero to earn more time, and watch the world change from the sunset coast to the desert highway and on to a neon city at night. How many kilometres can you drive before time runs out?",
+  "howToPlay": "Your car accelerates automatically. Hold the left or right side of the screen, or use the arrow keys, to steer. Avoid traffic and roadside objects, and reach each checkpoint before the timer runs out to get extra time.",
+  "controls": [
+    {
+      "input": "Hold left / right side",
+      "action": "Steer"
+    },
+    {
+      "input": "Hold bottom centre",
+      "action": "Brake"
+    },
+    {
+      "input": "← / → or A / D",
+      "action": "Steer with the keyboard"
+    },
+    {
+      "input": "↓ / S / Space",
+      "action": "Brake"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Steer into the curves early: the road pushes you outwards.",
+    "Driving on the grass slows you down a lot.",
+    "Pass slower cars on the side with the most space.",
+    "Only brake when a crash is unavoidable."
+  ],
+  "faq": [
+    {
+      "question": "Is Retro Racer free to play?",
+      "answer": "Yes. Retro Racer is free and runs in your browser, with no download or account."
+    },
+    {
+      "question": "How do I get more time?",
+      "answer": "Drive through each checkpoint gate on the road. Every checkpoint adds 32 seconds to the clock."
+    },
+    {
+      "question": "Does the car accelerate by itself?",
+      "answer": "Yes. The car always accelerates unless you brake, so you only need to steer."
+    }
+  ],
+  "category": "Racing",
+  "tags": [
+    "racing",
+    "retro",
+    "80s",
+    "arcade",
+    "driving"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "landscape",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}
