@@ -1,25 +1,29 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Retro Racer",
-  "description": "Race an 80s sports car down an endless highway, beat the clock to each checkpoint and dodge the traffic. Free retro racing game in your browser.",
-  "about": "Retro Racer is a love letter to the arcade racers of the 1980s. You sit behind a red sports convertible on a highway that sweeps over hills and around long bends, with a striped setting sun on the horizon, palm trees along the road and neon signs flashing by.\n\nThe road is drawn with the classic pseudo-3D technique of the arcade era, built from hundreds of segments that curve and climb, while mountains slide past in parallax. Your car accelerates by itself: steer around slower cars and trucks, stay off the grass, and avoid the trees and signs at the roadside, because every bump costs precious speed.\n\nThe clock is always ticking. Reach each checkered checkpoint gate before it hits zero to earn more time, and watch the world change from the sunset coast to the desert highway and on to a neon city at night. How many kilometres can you drive before time runs out?",
-  "howToPlay": "Your car accelerates automatically. Hold the left or right side of the screen, or use the arrow keys, to steer. Avoid traffic and roadside objects, and reach each checkpoint before the timer runs out to get extra time.",
+  "description": "Race an 80s sports car down an endless highway, beat the clock to each checkpoint, or duel a rival over 36 km. Free retro racing game in your browser.",
+  "about": "Retro Racer is a love letter to the arcade racers of the 1980s. You sit behind a red sports convertible on a highway that sweeps over hills and around long bends, with a striped setting sun on the horizon, palm trees along the road and neon signs flashing by.\n\nThe road is drawn with the classic pseudo-3D technique of the arcade era, built from hundreds of segments that curve and climb, while mountains slide past in parallax. Your car accelerates by itself: steer around slower cars and trucks, stay off the grass, and avoid the trees and signs at the roadside, because every bump costs precious speed.\n\nIn the checkpoint run the clock is always ticking: reach each checkered gate before it hits zero to earn more time, and watch the world change from the sunset coast to the desert highway and on to a neon city at night. Or take on a rival in a 36 km duel on the same road with the same traffic — against the computer, split-screen with a friend on the same device, or online with a code or a quick match. First through the finish gate wins.",
+  "howToPlay": "Your car accelerates automatically. Steer with the arrow keys or A and D, hold the left or right side of the screen, or use the drive buttons; brake with the down arrow, S or Space. In the checkpoint run, reach each gate before the timer runs out to get extra time. In a duel, race 36 km to the finish gate: in 2 players, Player 1 uses the arrows and Player 2 uses W A S D on a split screen.",
   "controls": [
     {
-      "input": "Hold left / right side",
-      "action": "Steer"
-    },
-    {
-      "input": "Hold bottom centre",
-      "action": "Brake"
-    },
-    {
       "input": "← / → or A / D",
-      "action": "Steer with the keyboard"
+      "action": "Steer"
     },
     {
       "input": "↓ / S / Space",
       "action": "Brake"
+    },
+    {
+      "input": "Hold left / right side",
+      "action": "Steer on touch screens"
+    },
+    {
+      "input": "Hold bottom centre",
+      "action": "Brake on touch screens"
+    },
+    {
+      "input": "2 players: arrows + W A S D",
+      "action": "Player 1 and Player 2 steer"
     },
     {
       "input": "Esc / P",
@@ -30,7 +34,8 @@
     "Steer into the curves early: the road pushes you outwards.",
     "Driving on the grass slows you down a lot.",
     "Pass slower cars on the side with the most space.",
-    "Only brake when a crash is unavoidable."
+    "Only brake when a crash is unavoidable.",
+    "In a duel, watch the gap meter: a clean line beats raw speed."
   ],
   "faq": [
     {
@@ -39,11 +44,19 @@
     },
     {
       "question": "How do I get more time?",
-      "answer": "Drive through each checkpoint gate on the road. Every checkpoint adds 32 seconds to the clock."
+      "answer": "In the checkpoint run, drive through each checkpoint gate on the road. Every checkpoint adds 32 seconds to the clock."
     },
     {
       "question": "Does the car accelerate by itself?",
       "answer": "Yes. The car always accelerates unless you brake, so you only need to steer."
+    },
+    {
+      "question": "Can I race online against a friend?",
+      "answer": "Yes. Choose Online, share the six-character code with a friend, or join a quick match. You both drive the same 36 km road with the same traffic, and the first car through the finish gate wins."
+    },
+    {
+      "question": "Can two people play on the same device?",
+      "answer": "Yes. In 2 players mode the screen splits in two: Player 1 steers with the arrow keys, Player 2 with W A S D, and on touch screens each driver has their own drive buttons."
     }
   ],
   "category": "Racing",
@@ -52,16 +65,17 @@
     "retro",
     "80s",
     "arcade",
-    "driving"
+    "driving",
+    "multiplayer"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "landscape",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false

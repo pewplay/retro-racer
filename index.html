@@ -1,36 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2a1040">
   <title>Retro Racer</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #2a1040; --accent: #ff5a8a; }</style>
 </head>
 <body>
-  <main id="game-container">
-    <canvas id="game" aria-label="Retro Racer game area"></canvas>
-
-    <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+  <main id="app">
+    <div id="hud" class="hidden">
+      <span id="hud-mode" class="chip"></span>
+      <span id="hud-score" class="chip" aria-live="polite"></span>
+      <span id="ping" class="chip hidden"></span>
     </div>
-
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+    <div id="stage" class="hidden">
+      <canvas id="game" role="img" aria-label="Retro Racer highway: an 80s sports car on a pseudo-3D road at sunset, with traffic to dodge"></canvas>
+    </div>
+    <div id="touch" class="hidden">
+      <div class="drivepad" id="pad-p1">
+        <span class="pad-label" id="pad-p1-label">You</span>
+        <button class="drive-btn p1" type="button" data-drive="1,-1" aria-label="Steer left">&#9664;</button>
+        <button class="drive-btn p1 brake" type="button" data-drive="1,0" aria-label="Brake">&#9660;</button>
+        <button class="drive-btn p1" type="button" data-drive="1,1" aria-label="Steer right">&#9654;</button>
+      </div>
+      <div class="drivepad" id="pad-p2">
+        <span class="pad-label">Player 2</span>
+        <button class="drive-btn p2" type="button" data-drive="2,-1" aria-label="Player 2 steer left">&#9664;</button>
+        <button class="drive-btn p2 brake" type="button" data-drive="2,0" aria-label="Player 2 brake">&#9660;</button>
+        <button class="drive-btn p2" type="button" data-drive="2,1" aria-label="Player 2 steer right">&#9654;</button>
       </div>
     </div>
+    <div class="topbar">
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#2a1040"/><circle cx="26" cy="21" r="10" fill="#ff7a5a"/><path d="M16 21h20M17.5 25h17M19.5 29h13" stroke="#2a1040" stroke-width="2"/><path d="M0 52L22 32h8l22 20z" fill="#3a8a4a"/><path d="M24.5 32h3l4 20h-11z" fill="#55555f"/><path d="M25.7 34h.6l.7 5h-2zM25.2 42h1.6l1 6h-3.6z" fill="#fff"/><rect x="18" y="42" width="16" height="6" rx="2" fill="#e83a3a"/><rect x="21" y="38.5" width="10" height="4.5" rx="1.5" fill="#c22e2e"/><rect x="19.5" y="44" width="4" height="1.8" fill="#ffdddd"/><rect x="28.5" y="44" width="4" height="1.8" fill="#ffdddd"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Retro Racer</h1>
+            <p class="pp-start-lead">Floor an 80s sports car down the endless highway. Beat the clock to each checkpoint — or race a rival to the finish gate.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1040"/><circle cx="80" cy="38" r="24" fill="#ff7a5a"/><path d="M56 38h48M59 46h42M64 53h32" stroke="#8a2a7a" stroke-width="3"/><path d="M0 90L72 56h16l72 34z" fill="#3a8a4a"/><path d="M76 56h8l14 34H62z" fill="#55555f"/><path d="M79 60h2l2 8h-6zM77 72h6l3 12H74z" fill="#fff"/><rect x="58" y="70" width="44" height="13" rx="4" fill="#e83a3a"/><rect x="68" y="61" width="24" height="10" rx="3" fill="#c22e2e"/><rect x="62" y="74" width="10" height="4" fill="#ffdddd"/><rect x="88" y="74" width="10" height="4" fill="#ffdddd"/></svg>
+            <h2 class="pp-mode-title">Checkpoint run</h2>
+            <p class="pp-mode-text">Solo against the clock: every gate adds 32 seconds and changes the scenery.</p>
+            <button id="btn-solo" class="pp-btn primary" type="button">Start engine</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1040"/><circle cx="80" cy="36" r="22" fill="#ff7a5a"/><path d="M0 90L72 54h16l72 36z" fill="#3a8a4a"/><path d="M74 54h12l20 36H54z" fill="#55555f"/><rect x="86" y="58" width="26" height="9" rx="3" fill="#2a9ad8"/><rect x="93" y="52" width="13" height="7" rx="2" fill="#1f7ab0"/><rect x="40" y="70" width="46" height="14" rx="4" fill="#e83a3a"/><rect x="51" y="61" width="24" height="10" rx="3" fill="#c22e2e"/><circle cx="30" cy="16" r="11" fill="#161622"/><text x="30" y="20" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="800" fill="#fff">CPU</text></svg>
+            <h2 class="pp-mode-title">vs Computer</h2>
+            <p class="pp-mode-text">A 36 km duel on the same road and traffic. First through the finish gate wins.</p>
+            <div class="pp-seg" role="group" aria-label="Computer level">
+              <button class="seg-btn lvl" type="button" data-level="0">Easy</button>
+              <button class="seg-btn lvl" type="button" data-level="1">Normal</button>
+              <button class="seg-btn lvl" type="button" data-level="2">Hard</button>
+            </div>
+            <button id="btn-cpu" class="pp-btn primary" type="button">Race</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="80" height="90" fill="#2a1040"/><rect x="80" width="80" height="90" fill="#120a30"/><circle cx="40" cy="34" r="17" fill="#ff7a5a"/><circle cx="120" cy="30" r="13" fill="#e8e0ff"/><path d="M0 90L34 52h12l34 38z" fill="#3a8a4a"/><path d="M80 90l34-38h12l34 38z" fill="#1c1c34"/><path d="M37 52h6l9 38H28z" fill="#55555f"/><path d="M117 52h6l9 38h-24z" fill="#33333f"/><rect x="24" y="70" width="32" height="11" rx="3" fill="#e83a3a"/><rect x="104" y="70" width="32" height="11" rx="3" fill="#2a9ad8"/><circle cx="16" cy="15" r="9" fill="#161622"/><text x="16" y="18.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">1</text><circle cx="144" cy="15" r="9" fill="#161622"/><text x="144" y="18.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">2</text></svg>
+            <h2 class="pp-mode-title">2 players</h2>
+            <p class="pp-mode-text">Split screen, same road. Player 1 arrows, Player 2 W A S D — or the drive buttons.</p>
+            <button id="btn-duo" class="pp-btn primary" type="button">Race</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#120a30"/><circle cx="128" cy="20" r="11" fill="#e8e0ff"/><path d="M0 90L72 52h16l72 38z" fill="#14142a"/><path d="M74 52h12l20 38H54z" fill="#2a2a34"/><path d="M79 56h2l2 8h-6zM77 68h6l3 13H74z" fill="#ffd23f"/><rect x="88" y="56" width="26" height="9" rx="3" fill="#2a9ad8"/><rect x="40" y="70" width="46" height="14" rx="4" fill="#e83a3a"/><rect x="51" y="61" width="24" height="10" rx="3" fill="#c22e2e"/><path d="M28 30a24 24 0 0 1 34 0M34 38a15 15 0 0 1 22 0" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/></svg>
+            <h2 class="pp-mode-title">Online</h2>
+            <p class="pp-mode-text">Race a friend live with a code, or join a quick match. Same road, same traffic.</p>
+            <button id="btn-online" class="pp-btn primary" type="button">Play online</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#2a1040"/><circle cx="26" cy="21" r="10" fill="#ff7a5a"/><path d="M16 21h20M17.5 25h17M19.5 29h13" stroke="#2a1040" stroke-width="2"/><path d="M0 52L22 32h8l22 20z" fill="#3a8a4a"/><path d="M24.5 32h3l4 20h-11z" fill="#55555f"/><rect x="18" y="42" width="16" height="6" rx="2" fill="#e83a3a"/><rect x="21" y="38.5" width="10" height="4.5" rx="1.5" fill="#c22e2e"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Retro Racer</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Main menu</button>
+        </div>
+      </div>
+    </div>
+    <p id="live" class="sr-only" aria-live="polite"></p>
   </main>
-
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script>window.PP_INFO = {"howToPlay": "Your car accelerates automatically. Hold the left or right side of the screen, or use the arrow keys, to steer. Avoid traffic and roadside objects, and reach each checkpoint before the timer runs out to get extra time.", "controls": [{"input": "Hold left / right side", "action": "Steer"}, {"input": "Hold bottom centre", "action": "Brake"}, {"input": "← / → or A / D", "action": "Steer with the keyboard"}, {"input": "↓ / S / Space", "action": "Brake"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Steer into the curves early: the road pushes you outwards.", "Driving on the grass slows you down a lot.", "Pass slower cars on the side with the most space.", "Only brake when a crash is unavoidable."]};</script>
-  <script src="kit.js"></script>
-  <script src="art.js"></script>
+  <script src="multiplayer/firebase-config.js"></script>
+  <script src="multiplayer/pewplay-mp.js"></script>
+  <script src="multiplayer/pewplay-lobby.js"></script>
+  <script src="multiplayer/pewplay-net.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
