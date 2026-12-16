@@ -4,6 +4,10 @@
  * auto-accelerating car, traffic and roadside crashes, checkpoint gates
  * every 900 segments adding 32 s, same physics constants, slug/title and
  * old save keys (best/played/muted under "retro-racer:").
+ * Zero-bar sunset HUD: mode top-left, big time/position + speed board
+ * top-centre (duel progress integrated), red fullscreen + pause/sound
+ * top-right, mini ping bottom-left online only, floating steer joystick
+ * + BRAKE on touch (ghost at rest). No bars, no chips, no pills.
  * Added: common pp-start/pp-panel shell, light/dark themes, fixed-step
  * physics (120/s), seeded traffic (same for both racers) and the 1v1 duel
  * the owner asked for: vs Computer (Easy/Normal/Hard), 2 players split
@@ -974,7 +978,7 @@
             carSprite(rx, ry, rs, PW, rival.color, 'car', true, rival.steer || 0, th.night);
             if (rs * PW > 26) {
               var tag = rival.glyph + ' ' + rival.name;
-              panel(rx - 42, ry - rs * PW * 0.42 - 24, 84, 20, 10, 'rgba(10,6,24,.72)');
+              panel(rx - 42, ry - rs * PW * 0.42 - 24, 84, 20, 6, 'rgba(42,26,38,.78)');
               text(tag, rx, ry - rs * PW * 0.42 - 14, 11, '#fff', 'center', 800);
             }
           }
@@ -987,47 +991,9 @@
     ctx.restore();
     ctx.translate((PW - W) / 2, 0);
 
-    /* HUD inside the view */
-    var mph = Math.round(r.speed / MAXV * 180);
-    var small = W < 520;
-    panel(12, 10, small ? 118 : 150, 54, 12, 'rgba(20,10,34,.88)');
-    if (mode === 'solo') {
-      text(String(Math.max(0, Math.ceil(r.time))), 28, 35, 27, r.time < 10 ? '#ff5a5a' : '#ffd23f', 'left', 900);
-      text('TIME', 28, 56, 9, 'rgba(255,255,255,.55)', 'left', 800);
-    } else if (rival) {
-      var ahead = r.pos >= rival.pos;
-      text(ahead ? '1st' : '2nd', 28, 35, 24, ahead ? '#7dff8a' : '#ffb35a', 'left', 900);
-      text(gapText(r, rival.pos), 28, 56, 11, 'rgba(255,255,255,.75)', 'left', 800);
-    }
-    text(String(mph), (small ? 118 : 150) - 4, 32, 19, '#30e0ff', 'right', 900);
-    text('MPH', (small ? 118 : 150) - 4, 52, 9, 'rgba(255,255,255,.55)', 'right', 800);
-    if (label) {
-      panel(W - 112, 10, 100, 28, 14, 'rgba(20,10,34,.88)');
-      text(r.glyph + ' ' + label, W - 62, 25, 12, '#fff', 'center', 800);
-    }
-    if (mode === 'solo') {
-      text(kmOf(r.dist).toFixed(1) + ' km · ' + th.name, W / 2, 24, small ? 11 : 13, '#fff', 'center', 850);
-      var toCp = r.cp * CP_EVERY - Math.floor(r.pos / SEG);
-      text('Checkpoint in ' + (toCp / 50).toFixed(1) + ' km', W / 2, 42, 11, 'rgba(255,255,255,.75)', 'center', 750);
-    } else if (rival) {
-      /* progress bar to the finish gate */
-      var bw = Math.min(W - 40, 420), bx = (W - bw) / 2, by = W < 560 ? 72 : 16;
-      panel(bx, by, bw, 10, 5, 'rgba(20,10,34,.75)');
-      var prog = function (pos) { return bx + clamp(pos / SEG / FINISH_SEG, 0, 1) * bw; };
-      ctx.fillStyle = '#ffd23f';
-      ctx.fillRect(bx + bw - 3, by - 3, 3, 16);
-      ctx.fillStyle = rival.color;
-      ctx.beginPath(); ctx.arc(prog(rival.pos), by + 5, 6, 0, 7); ctx.fill();
-      ctx.fillStyle = r.color;
-      ctx.beginPath(); ctx.arc(prog(r.pos), by + 5, 6, 0, 7); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(prog(r.pos), by + 5, 6, 0, 7); ctx.stroke();
-      text(kmOf(r.pos).toFixed(1) + ' / 36.0 km · ' + raceT.toFixed(1) + ' s',
-        W / 2, by + 24, 11, 'rgba(255,255,255,.85)', 'center', 750);
-    }
     if (r.msgT > 0 && r.msg) {
       ctx.globalAlpha = clamp(r.msgT, 0, 1);
-      var ms = small ? 30 : 44;
+      var ms = W < 520 ? 30 : 44;
       text(r.msg, W / 2 + 3, H * 0.33 + 3, ms, 'rgba(0,0,0,.5)', 'center', 900);
       text(r.msg, W / 2, H * 0.33, ms, '#ffd23f', 'center', 900);
       ctx.globalAlpha = 1;
@@ -1065,23 +1031,23 @@
     });
     if (phase === 'count') {
       var n = Math.ceil(countT / 800);
-      panel(W / 2 - 90, H * 0.30, 180, 104, 20, 'rgba(20,10,34,.82)');
+      panel(W / 2 - 90, H * 0.30, 180, 104, 10, 'rgba(42,26,38,.85)');
       text(countT > 200 ? String(clamp(n, 1, 3)) : 'GO!', W / 2, H * 0.30 + 38, 52, '#ffd23f', 'center', 900);
-      text(mode === 'duo' ? 'P1 arrows · P2 W A S D' : 'Steer with arrows or hold the sides',
+      text(mode === 'duo' ? 'P1 arrows · P2 W A S D' : 'Steer with arrows or the joystick',
         W / 2, H * 0.30 + 80, 12, 'rgba(255,255,255,.85)', 'center', 750);
     } else if (phase === 'wait') {
-      panel(W / 2 - 150, H * 0.34, 300, 64, 18, 'rgba(20,10,34,.85)');
+      panel(W / 2 - 150, H * 0.34, 300, 64, 10, 'rgba(42,26,38,.85)');
       text('Waiting for the host…', W / 2, H * 0.34 + 32, 18, '#fff', 'center', 800);
     } else if (waitShown && mode === 'online') {
-      panel(W / 2 - 170, 54, 340, 36, 18, 'rgba(20,10,34,.88)');
-      text('Waiting for your rival… autopilot on', W / 2, 73, 13, '#ffd23f', 'center', 800);
+      panel(W / 2 - 170, 128, 340, 36, 8, 'rgba(42,26,38,.88)');
+      text('Waiting for your rival… autopilot on', W / 2, 147, 13, '#ffd23f', 'center', 800);
     } else if (phase === 'run' && racers[0] && racers[0].finished && mode === 'online') {
-      panel(W / 2 - 170, 54, 340, 36, 18, 'rgba(20,10,34,.88)');
+      panel(W / 2 - 170, 128, 340, 36, 8, 'rgba(42,26,38,.88)');
       text('Finished in ' + racers[0].finishT.toFixed(1) + ' s — waiting for rival…',
-        W / 2, 73, 13, '#7dff8a', 'center', 800);
+        W / 2, 147, 13, '#7dff8a', 'center', 800);
     }
     if (phase === 'run' && mode === 'solo' && racers[0].dist < SEG * 120 && !frozen) {
-      text('Hold left or right to steer · bottom centre to brake', W / 2, H - 16, 12, '#fff', 'center', 800);
+      text('Steer with \u2190 \u2192 or the joystick \u00b7 brake with \u2193 or BRAKE', W / 2, H - 16, 12, '#fff', 'center', 800);
     }
   }
 
@@ -1125,8 +1091,36 @@
     /* steering tilt follows the input in the same frame */
     racers.forEach(function (r) { r.steer = r.input.l ? -1 : r.input.r ? 1 : 0; });
   }
+  /* fullscreen: red button inside the game, also in the menu.
+     Safari iPhone has no element fullscreen: button hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    btnFs.blur();
+    var pr;
+    try {
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+    } catch (err) { btnFs.classList.add('hidden'); return; }
+    if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+  });
+
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.code === 'Escape' && fsElement()) return; // Esc exits fullscreen, no pause
     if (e.code === 'Escape' || e.code === 'KeyP') {
       if (phase !== 'menu' && mode) { e.preventDefault(); togglePause(); }
       return;
@@ -1165,22 +1159,73 @@
   }
   canvas.addEventListener('pointerup', canvasUp);
   canvas.addEventListener('pointercancel', canvasUp);
-  document.querySelectorAll('.drive-btn').forEach(function (btn) {
-    var parts = btn.dataset.drive.split(',');
-    var who = +parts[0] - 1, dir = +parts[1];
-    var set = function (on) {
-      if (dir < 0) touchFlags[who].l = on;
-      else if (dir > 0) touchFlags[who].r = on;
-      else touchFlags[who].down = on;
-      btn.classList.toggle('held', on);
+  /* floating steer joystick + BRAKE per player, poco invasivi:
+     ghost at rest, full opacity while held; multitouch steer+brake. */
+  var tcEl = $('touch-controls');
+  Array.from(tcEl.querySelectorAll('.tc-set')).forEach(function (setEl) {
+    var who = +setEl.dataset.set;
+    var zone = setEl.querySelector('.tc-zone');
+    var stick = setEl.querySelector('.tc-stick');
+    var knob = setEl.querySelector('.tc-knob');
+    var brakeBtn = setEl.querySelector('.tc-brake');
+    var pid = null, ox = 0, oy = 0;
+    function placeStick() {
+      var r = tcEl.getBoundingClientRect();
+      var duoPortrait = tcEl.classList.contains('duo') && r.height > r.width;
+      if (duoPortrait) {
+        stick.style.left = (r.width * 0.16) + 'px';
+        stick.style.top = (who === 0 ? r.height / 2 - 74 : r.height - 110) + 'px';
+      } else {
+        stick.style.left = (r.width * (who === 0 ? 0.16 : 0.84)) + 'px';
+        stick.style.top = (r.height - 110) + 'px';
+      }
+      knob.style.transform = 'translate(-50%,-50%)';
+    }
+    setEl._place = placeStick;
+    placeStick();
+    function setAxis(a) {
+      touchFlags[who].l = a < -0.22;
+      touchFlags[who].r = a > 0.22;
       if (mode && phase === 'run') pollInputs();
-    };
-    btn.addEventListener('pointerdown', function (e) { e.preventDefault(); btn.blur(); set(true); });
-    btn.addEventListener('pointerup', function () { set(false); });
-    btn.addEventListener('pointercancel', function () { set(false); });
-    btn.addEventListener('pointerleave', function () { set(false); });
-    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
+    zone.addEventListener('pointerdown', function (e) {
+      if (pid !== null) return;
+      pid = e.pointerId; ox = e.clientX; oy = e.clientY;
+      try { zone.setPointerCapture(pid); } catch (err) {}
+      stick.style.left = ox + 'px'; stick.style.top = oy + 'px';
+      stick.classList.add('active');
+      e.preventDefault();
+    });
+    zone.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== pid) return;
+      var dx = clamp(e.clientX - ox, -44, 44);
+      knob.style.transform = 'translate(calc(-50% + ' + dx + 'px),-50%)';
+      setAxis(dx / 44);
+    });
+    function endStick(e) {
+      if (e.pointerId !== pid) return;
+      pid = null;
+      stick.classList.remove('active');
+      placeStick();
+      setAxis(0);
+    }
+    zone.addEventListener('pointerup', endStick);
+    zone.addEventListener('pointercancel', endStick);
+    function setBrake(on) {
+      touchFlags[who].down = on;
+      brakeBtn.classList.toggle('on', on);
+      if (mode && phase === 'run') pollInputs();
+    }
+    brakeBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); brakeBtn.blur(); setBrake(true); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+      brakeBtn.addEventListener(t, function () { setBrake(false); });
+    });
+    brakeBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
+  function placeSticks() {
+    Array.from(tcEl.querySelectorAll('.tc-set')).forEach(function (el) { if (el._place) el._place(); });
+  }
+  window.addEventListener('resize', placeSticks);
 
   /* ---------- main loop: fixed-step simulation ---------- */
   var lastFrame = performance.now(), lastCountShown = 4, hudT = 0;
@@ -1247,7 +1292,7 @@
         }
       }
       hudT -= dt;
-      if (hudT <= 0) { hudT = 0.25; updateHud(); }
+      if (hudT <= 0) { hudT = 0.15; updateHud(); }
     }
     if (mode === 'online' && net && phase !== 'over') {
       var silence = net.silence();
@@ -1265,7 +1310,8 @@
   requestAnimationFrame(frame);
 
   /* ---------- shell / HUD / overlay ---------- */
-  var startEl = $('start'), hudEl = $('hud'), stageEl = $('stage'), touchEl = $('touch');
+  var startEl = $('start'), hudModeEl = $('hud-mode'), scoreEl = $('scoreboard');
+  var touchEl = $('touch-controls'), btnPause = $('btn-pause');
   var overlay = $('overlay'), ovTitle = $('ov-title'), ovName = $('ov-name'), ovText = $('ov-text');
   var ovPrimary = $('ov-primary'), ovSecondary = $('ov-secondary');
   var primaryFn = null;
@@ -1284,35 +1330,59 @@
   function updateHud() {
     if (!mode || !racers[0]) return;
     var r = racers[0];
+    $('sb-speed').textContent = Math.round(r.speed / MAXV * 180);
     if (mode === 'solo') {
-      $('hud-score').textContent = kmOf(r.dist).toFixed(1) + ' km · ' +
-        Math.max(0, Math.ceil(r.time)) + ' s · best ' + store.get('best', 0) + ' km';
+      $('sb-name-l').textContent = 'Time';
+      var t = Math.max(0, Math.ceil(r.time));
+      var main = $('sb-main');
+      main.textContent = t;
+      main.classList.toggle('low', r.time < 10);
+      $('sb-sub-l').textContent = 'seconds left';
+      $('sb-progress').classList.add('hidden');
+      var toCp = r.cp * CP_EVERY - Math.floor(r.pos / SEG);
+      $('sb-mid-top').textContent = 'CHECKPOINT IN ' + (toCp / 50).toFixed(1) + ' KM · +32 S';
+      $('sb-mid-sub').textContent = kmOf(r.dist).toFixed(1) + ' km · best ' + store.get('best', 0) + ' km';
+      $('hud-mode-sub').textContent = themeOf(r).name + ' · checkpoint ' + r.cp;
     } else {
       var rp = rivalPos();
-      $('hud-score').textContent = (r.pos >= rp ? '1st' : '2nd') + ' · ' +
-        gapText(r, rp) + ' · ' + kmOf(r.pos).toFixed(1) + '/36 km';
+      $('sb-name-l').textContent = mode === 'duo' ? 'Player 1' : 'You';
+      var main2 = $('sb-main');
+      main2.textContent = r.pos >= rp ? '1st' : '2nd';
+      main2.classList.remove('low');
+      $('sb-sub-l').textContent = gapText(r, rp);
+      $('sb-progress').classList.remove('hidden');
+      var pct = function (pos) { return (clamp(pos / SEG / FINISH_SEG, 0, 1) * 100) + '%'; };
+      $('sb-dot-me').style.left = pct(r.pos);
+      $('sb-dot-rival').style.left = pct(rp);
+      $('sb-mid-top').textContent = 'FIRST TO 36.0 KM';
+      $('sb-mid-sub').textContent = kmOf(r.pos).toFixed(1) + ' / 36.0 km · ' + raceT.toFixed(1) + ' s';
+      $('hud-mode-sub').textContent = themeOf(r).name +
+        (mode === 'duo' ? ' · P1 red · P2 blue' : mode === 'cpu' ? ' · same road, same traffic' : ' · same road, same traffic');
     }
   }
   function showStage() {
     startEl.classList.add('hidden');
-    hudEl.classList.remove('hidden');
-    stageEl.classList.remove('hidden');
+    hudModeEl.classList.remove('hidden');
+    scoreEl.classList.remove('hidden');
+    btnPause.classList.remove('hidden');
     touchEl.classList.remove('hidden');
+    touchEl.classList.toggle('duo', mode === 'duo');
     touchEl.classList.toggle('solo', mode !== 'duo');
-    $('pad-p1-label').textContent = mode === 'duo' ? 'Player 1' : 'You';
-    $('hud-mode').textContent =
+    $('hud-mode-name').textContent =
       mode === 'solo' ? 'Checkpoint run' :
       mode === 'cpu' ? 'vs Computer · ' + ['Easy', 'Normal', 'Hard'][level] :
       mode === 'duo' ? '2 players' : 'Online race';
     resize();
+    placeSticks();
   }
   function openMenu() {
     leaveOnline();
     engineStop();
     mode = null; phase = 'menu'; paused = false; frozen = false; assist = false;
     hideOverlay();
-    hudEl.classList.add('hidden');
-    stageEl.classList.add('hidden');
+    hudModeEl.classList.add('hidden');
+    scoreEl.classList.add('hidden');
+    btnPause.classList.add('hidden');
     touchEl.classList.add('hidden');
     startEl.classList.remove('hidden');
     updateRecord();

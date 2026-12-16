@@ -65,7 +65,7 @@ function logErr(s) { errCount++; if (logs.length < 25) logs.push(s); }
     name: document.getElementById('ov-name').textContent,
     text: document.getElementById('ov-text').textContent,
     primary: document.getElementById('ov-primary').textContent,
-    hud: document.getElementById('hud-score').textContent,
+    hud: document.getElementById('scoreboard').textContent,
     live: document.getElementById('live').textContent,
     stats: window.__pewplayNetStats ? window.__pewplayNetStats() : null,
     p0: window.__pewplayNetProbes && window.__pewplayNetProbes.p0 ? window.__pewplayNetProbes.p0() : null,

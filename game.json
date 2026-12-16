@@ -3,7 +3,7 @@
   "title": "Retro Racer",
   "description": "Race an 80s sports car down an endless highway, beat the clock to each checkpoint, or duel a rival over 36 km. Free retro racing game in your browser.",
   "about": "Retro Racer is a love letter to the arcade racers of the 1980s. You sit behind a red sports convertible on a highway that sweeps over hills and around long bends, with a striped setting sun on the horizon, palm trees along the road and neon signs flashing by.\n\nThe road is drawn with the classic pseudo-3D technique of the arcade era, built from hundreds of segments that curve and climb, while mountains slide past in parallax. Your car accelerates by itself: steer around slower cars and trucks, stay off the grass, and avoid the trees and signs at the roadside, because every bump costs precious speed.\n\nIn the checkpoint run the clock is always ticking: reach each checkered gate before it hits zero to earn more time, and watch the world change from the sunset coast to the desert highway and on to a neon city at night. Or take on a rival in a 36 km duel on the same road with the same traffic — against the computer, split-screen with a friend on the same device, or online with a code or a quick match. First through the finish gate wins.",
-  "howToPlay": "Your car accelerates automatically. Steer with the arrow keys or A and D, hold the left or right side of the screen, or use the drive buttons; brake with the down arrow, S or Space. In the checkpoint run, reach each gate before the timer runs out to get extra time. In a duel, race 36 km to the finish gate: in 2 players, Player 1 uses the arrows and Player 2 uses W A S D on a split screen.",
+  "howToPlay": "Your car accelerates automatically. Steer with the arrow keys or A and D, drag the floating joystick on touch screens, or hold the left or right side of the screen; brake with the down arrow, S, Space or the BRAKE button. In the checkpoint run, reach each gate before the timer runs out to get extra time. In a duel, race 36 km to the finish gate: in 2 players, Player 1 uses the arrows and Player 2 uses W A S D on a split screen, or each driver uses their own joystick and BRAKE button. The red button top-right is fullscreen; online, the ping sits bottom-left.",
   "controls": [
     {
       "input": "← / → or A / D",
@@ -14,20 +14,28 @@
       "action": "Brake"
     },
     {
+      "input": "Floating joystick (touch)",
+      "action": "Steer — drag left or right"
+    },
+    {
+      "input": "BRAKE button (touch)",
+      "action": "Brake"
+    },
+    {
       "input": "Hold left / right side",
       "action": "Steer on touch screens"
     },
     {
-      "input": "Hold bottom centre",
-      "action": "Brake on touch screens"
-    },
-    {
       "input": "2 players: arrows + W A S D",
-      "action": "Player 1 and Player 2 steer"
+      "action": "Player 1 and Player 2 steer (or a joystick and BRAKE each)"
     },
     {
       "input": "Esc / P",
-      "action": "Pause"
+      "action": "Pause (Esc leaves fullscreen first)"
+    },
+    {
+      "input": "Red button (top-right)",
+      "action": "Fullscreen on or off"
     }
   ],
   "tips": [
@@ -56,7 +64,7 @@
     },
     {
       "question": "Can two people play on the same device?",
-      "answer": "Yes. In 2 players mode the screen splits in two: Player 1 steers with the arrow keys, Player 2 with W A S D, and on touch screens each driver has their own drive buttons."
+      "answer": "Yes. In 2 players mode the screen splits in two: Player 1 steers with the arrow keys, Player 2 with W A S D, and on touch screens each driver has their own floating joystick and BRAKE button."
     }
   ],
   "category": "Racing",
